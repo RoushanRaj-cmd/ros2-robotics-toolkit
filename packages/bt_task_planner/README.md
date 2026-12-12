@@ -5,16 +5,22 @@ Standalone C++17 reactive task planner built with **`BehaviorTree.CPP`** — req
 ## Behavior Tree Structure (`tree.xml`)
 
 ```mermaid
+---
+config:
+  flowchart:
+    htmlLabels: false
+    padding: 18
+---
 flowchart TB
-    ROOT["MainTree<br/>Sequence"] --> R1["Approach Room Door"]
-    ROOT --> DOOR["Door Subtree<br/>Fallback"]
-    DOOR --> D1["Is Door Open?<br/>(Condition)"]
-    DOOR --> D2["Open Room Door<br/>(Action)"]
+    ROOT["MainTree\nSequence"] --> R1["Approach Door"]
+    ROOT --> DOOR["Door Fallback"]
+    DOOR --> D1["Is Door Open?"]
+    DOOR --> D2["Open Door"]
     ROOT --> R2["Enter Room"]
     ROOT --> R3["Move to Fridge"]
-    ROOT --> FRIDGE["Fridge Subtree<br/>Fallback"]
-    FRIDGE --> F1["Is Fridge Open?<br/>(Condition)"]
-    FRIDGE --> F2["Open Fridge Door<br/>(Action)"]
+    ROOT --> FRIDGE["Fridge Fallback"]
+    FRIDGE --> F1["Is Fridge Open?"]
+    FRIDGE --> F2["Open Fridge"]
     ROOT --> R4["Pick Apple & Exit"]
 ```
 

@@ -5,12 +5,18 @@ Pure Python / NumPy library implementing 3D rigid-body orientation math (**ZYX E
 ## Kinematic Chain (`forward_kinematics.py`)
 
 ```mermaid
+---
+config:
+  flowchart:
+    htmlLabels: false
+    padding: 18
+---
 flowchart TB
-    BASE["Base Frame<br/>Origin (0, 0, 0)"] --> J1["Joint 1: Rz(j1) @ Tx(L)<br/>Revolute about Z"]
-    J1 --> J2["Joint 2: Rx(j2) @ Tx(L)<br/>Revolute about X"]
-    J2 --> J3["Joint 3: Rz(j3) @ Tx(L)<br/>Revolute about Z"]
-    J3 --> J4["Joint 4: Rx(j4) @ Tx(L)<br/>Revolute about X"]
-    J4 --> EE["End-Effector Pose<br/>T_total = T1 T2 T3 T4"]
+    BASE["Base Frame\nOrigin (0,0,0)"] --> J1["Joint 1: Rz(j1) Tx(L)"]
+    J1 --> J2["Joint 2: Rx(j2) Tx(L)"]
+    J2 --> J3["Joint 3: Rz(j3) Tx(L)"]
+    J3 --> J4["Joint 4: Rx(j4) Tx(L)"]
+    J4 --> EE["End-Effector Pose\nT_total = T1 T2 T3 T4"]
 ```
 
 ## Mathematical Formulation

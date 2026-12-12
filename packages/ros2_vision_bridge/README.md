@@ -5,12 +5,18 @@ Real-time ROS 2 image processing node that subscribes to a raw camera feed, conv
 ## Node Graph & Data Flow
 
 ```mermaid
+---
+config:
+  flowchart:
+    htmlLabels: false
+    padding: 18
+---
 flowchart TB
-    CAM["Camera Publisher<br/>(usb_cam / Gazebo / Bag)"] -->|/image_raw| NODE["ImageConversionNode"]
-    SVC["ROS 2 Service Call<br/>std_srvs/SetBool"] -->|Runtime Toggle| NODE
-    NODE -->|mode = grayscale| GRAY["cv2.cvtColor BGR2GRAY<br/>encoding: mono8"]
-    NODE -->|mode = color| PASS["Passthrough Frame<br/>encoding: bgr8"]
-    GRAY --> PUB["Publisher<br/>/converted_image"]
+    CAM["Camera Publisher\nusb_cam / Gazebo"] -->|"/image_raw"| NODE["ImageConversionNode"]
+    SVC["SetBool Service\nToggle Mode"] --> NODE
+    NODE -->|"Grayscale"| GRAY["BGR2GRAY\nmono8"]
+    NODE -->|"Color"| PASS["Passthrough\nbgr8"]
+    GRAY --> PUB["/converted_image"]
     PASS --> PUB
 ```
 

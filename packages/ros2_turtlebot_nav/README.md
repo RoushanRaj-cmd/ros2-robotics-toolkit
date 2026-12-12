@@ -5,11 +5,17 @@ Collection of four modular ROS 2 Python motion-control nodes for differential-dr
 ## Control Nodes Overview
 
 ```mermaid
+---
+config:
+  flowchart:
+    htmlLabels: false
+    padding: 18
+---
 flowchart TB
-    CV["constant_velocity<br/>Fixed 0.2 m/s Timer"] --> CMD["/cmd_vel<br/>geometry_msgs/Twist"]
-    KB["keyboard_control<br/>Raw Terminal WASD"] --> CMD
-    ODOM["/odom<br/>nav_msgs/Odometry"] --> MTG["move_to_goal<br/>Euclidean Distance Stop"] --> CMD
-    SCAN["/scan<br/>sensor_msgs/LaserScan"] --> OBS["obstacle_avoidance<br/>Reactive Range Check"] --> CMD
+    CV["constant_velocity\n0.2 m/s Timer"] --> CMD["/cmd_vel Twist"]
+    KB["keyboard_control\nWASD Teleop"] --> CMD
+    ODOM["/odom"] --> MTG["move_to_goal\nDistance Stop"] --> CMD
+    SCAN["/scan"] --> OBS["obstacle_avoidance\nRange Guard"] --> CMD
 ```
 
 ## Process Behind Each Node

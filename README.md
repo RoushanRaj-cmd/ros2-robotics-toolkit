@@ -14,29 +14,39 @@ Every package is **independently runnable** — you do not need to build or laun
 ## Workspace Architecture
 
 ```mermaid
+---
+config:
+  flowchart:
+    htmlLabels: false
+    padding: 18
+---
 flowchart TB
-    subgraph P1["1. ros2_vision_bridge (ROS 2 Python)"]
-        CAM["Camera Topic<br/>/image_raw"] --> IMG["ImageConversionNode<br/>OpenCV Color / Gray"]
-        SRV["SetBool Service<br/>Toggle Mode"] --> IMG
-        IMG --> IMGOUT["Output Topic<br/>/converted_image"]
+    subgraph P1["1. ros2_vision_bridge (ROS 2)"]
+        CAM["/image_raw"] --> IMG["ImageConversionNode\nColor / Grayscale"]
+        SRV["SetBool Service"] --> IMG
+        IMG --> IMGOUT["/converted_image"]
     end
 
-    subgraph P2["2. ros2_turtlebot_nav (ROS 2 Python)"]
-        SCAN["LiDAR /scan"] --> OBS["ObstacleAvoidanceNode"]
-        ODOM["Odometry /odom"] --> GOAL["MoveToGoalNode"]
-        KEY["Keyboard / ConstVel"] --> VEL["Velocity Command<br/>/cmd_vel (Twist)"]
+    subgraph P2["2. ros2_turtlebot_nav (ROS 2)"]
+        SCAN["/scan LiDAR"] --> OBS["ObstacleAvoidance"]
+        ODOM["/odom Pose"] --> GOAL["MoveToGoal"]
+        KEY["Teleop / ConstVel"] --> VEL["/cmd_vel Twist"]
         OBS --> VEL
         GOAL --> VEL
     end
 
-    subgraph P3["3. bt_task_planner (C++17 / CMake)"]
-        XML["tree.xml"] --> BT["BehaviorTree.CPP<br/>Door -> Fridge -> Apple"]
+    subgraph P3["3. bt_task_planner (C++17)"]
+        XML["tree.xml"] --> BT["BehaviorTree.CPP\nDoor -> Fridge -> Pick"]
     end
 
-    subgraph P4["4. kinematics_core (Pure Python)"]
-        ROT["RotationConverter<br/>Euler <-> Quaternion"]
-        FK["4-DOF Arm FK<br/>Z-X-Z-X Transforms"]
+    subgraph P4["4. kinematics_core (Python)"]
+        ROT["RotationConverter\nEuler <-> Quat"]
+        FK["4-DOF Arm FK\nZ-X-Z-X Chain"]
     end
+
+    P1 ~~~ P2
+    P2 ~~~ P3
+    P3 ~~~ P4
 ```
 
 ---

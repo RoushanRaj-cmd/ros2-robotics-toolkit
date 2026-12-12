@@ -17,6 +17,8 @@ COPY packages/ros2_turtlebot_nav ./src/ros2_turtlebot_nav
 COPY packages/bt_task_planner ./bt_task_planner
 COPY packages/kinematics_core ./kinematics_core
 
-RUN /bin/bash -c "source /opt/ros/humble/setup.bash && colcon build"
+RUN /bin/bash -c "source /opt/ros/humble/setup.bash && colcon build && \
+    cmake -S /ros2_ws/bt_task_planner -B /ros2_ws/bt_task_planner/build && \
+    cmake --build /ros2_ws/bt_task_planner/build"
 
 CMD ["/bin/bash"]

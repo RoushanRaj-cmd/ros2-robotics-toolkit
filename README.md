@@ -79,7 +79,9 @@ PYTHONPATH=packages/kinematics_core/src pytest -v
 ### Scenario 2 — Only the C++17 Behavior Tree Planner (Zero ROS 2)
 Build and execute `bt_task_planner` standalone using CMake:
 ```bash
-sudo apt-get install -y libbehaviortree-cpp-dev cmake g++
+# Requires BehaviorTree.CPP v4 (e.g. `ros-humble-behaviortree-cpp` or built from source)
+sudo apt-get install -y ros-humble-behaviortree-cpp cmake g++
+source /opt/ros/humble/setup.bash
 cd packages/bt_task_planner
 cmake -B build && cmake --build build
 ./build/robot_apple_task

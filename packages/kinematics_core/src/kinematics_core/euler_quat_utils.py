@@ -103,7 +103,10 @@ if __name__ == "__main__":
     print(f"Euler: {roll}, {pitch}, {yaw} → Quaternion (w, x, y, z): {np.round(q, 4)}")
     recovered = RotationConverter.quaternion_to_euler(q, degrees=True)
     print(f"Recovered Euler: {np.round(recovered, 4)}")
-    visualize_rotation(roll, pitch, yaw, degrees=True)
+    try:
+        visualize_rotation(roll, pitch, yaw, degrees=True)
+    except ImportError:
+        print("Skipping 3D plot (install matplotlib to enable visualization).")
 
     # Edge: Pitch 90° (gimbal lock)
     roll, pitch, yaw = 45, 90, 45
@@ -111,4 +114,7 @@ if __name__ == "__main__":
     print(f"\nEuler (gimbal lock): {roll}, {pitch}, {yaw} → Quaternion: {np.round(q, 4)}")
     recovered = RotationConverter.quaternion_to_euler(q, degrees=True)
     print(f"Recovered Euler: {np.round(recovered, 4)}")
-    visualize_rotation(roll, pitch, yaw, degrees=True)
+    try:
+        visualize_rotation(roll, pitch, yaw, degrees=True)
+    except ImportError:
+        print("Skipping 3D plot (install matplotlib to enable visualization).")

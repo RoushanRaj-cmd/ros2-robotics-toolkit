@@ -16,7 +16,7 @@ jobs:
           python-version: "3.11"
       - name: Install dependencies
         run: pip install pytest ruff numpy
-      - name: Lint kinematics_core and tests
-        run: ruff check packages/kinematics_core tests
+      - name: Lint entire repository with ruff
+        run: ruff check .
       - name: Run kinematics, XML, and ROS 2 syntax tests
         run: pytest -v

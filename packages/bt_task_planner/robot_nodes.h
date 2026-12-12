@@ -118,8 +118,10 @@ public:
 
 class CloseDoorOfFridge : public BT::SyncActionNode {
 public:
-    CloseDoorOfFridge(const std::string& name)
-        : BT::SyncActionNode(name, {}) {}
+    CloseDoorOfFridge(const std::string& name, const BT::NodeConfig& config)
+        : BT::SyncActionNode(name, config) {}
+
+    static BT::PortsList providedPorts() { return {}; }
 
     BT::NodeStatus tick() override {
         simulate_action("Closing the door of the fridge");

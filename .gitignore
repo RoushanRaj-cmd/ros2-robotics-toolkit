@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*$py.class
+build/
+install/
+log/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+*.o
+*.so

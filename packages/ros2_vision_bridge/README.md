@@ -4,21 +4,9 @@ Real-time ROS 2 image processing node that subscribes to a raw camera feed, conv
 
 ## Node Graph & Data Flow
 
-```mermaid
----
-config:
-  flowchart:
-    htmlLabels: false
-    padding: 18
----
-flowchart TB
-    CAM["Camera Publisher\nusb_cam / Gazebo"] -->|"/image_raw"| NODE["ImageConversionNode"]
-    SVC["SetBool Service\nToggle Mode"] --> NODE
-    NODE -->|"Grayscale"| GRAY["BGR2GRAY\nmono8"]
-    NODE -->|"Color"| PASS["Passthrough\nbgr8"]
-    GRAY --> PUB["/converted_image"]
-    PASS --> PUB
-```
+<p align="center">
+  <img src="docs/architecture.svg" alt="ros2_vision_bridge Architecture" width="100%" />
+</p>
 
 ## Internal Process
 

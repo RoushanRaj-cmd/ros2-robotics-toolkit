@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 444" width="720" height="444" role="img" aria-label="bt_task_planner — Reactive BehaviorTree.CPP v4 Flow">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <style>
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #F0F6FC; }
+      .sub { font: 400 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #94A3B8; }
+      .grp { font: 600 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #38BDF8; letter-spacing: 0.4px; }
+      .edge { font: 500 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #CBD5E1; }
+      .hdr { font: 600 13px "SFMono-Regular", Consolas, Menlo, monospace; fill: #94A3B8; letter-spacing: 1px; }
+    </style>
+  </defs>
+  <rect width="720" height="444" rx="12" fill="#0D1117" stroke="#30363D" stroke-width="1.5"/>
+  <text x="360.0" y="34" text-anchor="middle" class="hdr">BT_TASK_PLANNER — REACTIVE BEHAVIORTREE.CPP V4 FLOW</text>
+  <rect x="60.0" y="58.0" width="600.0" height="62.0" rx="8" fill="#1C2333" stroke="#38BDF8" stroke-width="1.5"/>
+  <text x="360.0" y="83.0" text-anchor="middle" class="title">1. Approach Room Door &amp; Room Door Fallback</text>
+  <text x="360.0" y="103.0" text-anchor="middle" class="sub">&lt;Inverter&gt;&lt;IsDoorClosed room/&gt;&lt;/Inverter&gt;  -&gt;  Open Room Door if closed</text>
+  <line x1="360.0" y1="120.0" x2="360.0" y2="150.0" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="60.0" y="154.0" width="600.0" height="62.0" rx="8" fill="#1C2333" stroke="#818CF8" stroke-width="1.5"/>
+  <text x="360.0" y="179.0" text-anchor="middle" class="title">2. Enter Room &amp; Move to Refrigerator</text>
+  <text x="360.0" y="199.0" text-anchor="middle" class="sub">Sequential navigation actions registered via BT::BehaviorTreeFactory</text>
+  <line x1="360.0" y1="216.0" x2="360.0" y2="246.0" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="60.0" y="250.0" width="600.0" height="62.0" rx="8" fill="#1C2333" stroke="#FBBF24" stroke-width="1.5"/>
+  <text x="360.0" y="275.0" text-anchor="middle" class="title">3. Fridge Door Fallback</text>
+  <text x="360.0" y="295.0" text-anchor="middle" class="sub">&lt;Inverter&gt;&lt;IsDoorClosed fridge/&gt;&lt;/Inverter&gt;  -&gt;  Open Fridge if closed</text>
+  <line x1="360.0" y1="312.0" x2="360.0" y2="342.0" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="60.0" y="346.0" width="600.0" height="62.0" rx="8" fill="#1C2333" stroke="#34D399" stroke-width="1.5"/>
+  <text x="360.0" y="371.0" text-anchor="middle" class="title">4. Find Apple -&gt; Pick Apple -&gt; Close Fridge -&gt; Exit Room</text>
+  <text x="360.0" y="391.0" text-anchor="middle" class="sub">Updates shared blackboard state cleanly without ROS 2 dependency</text>
+</svg>

@@ -13,41 +13,9 @@ Every package is **independently runnable** — you do not need to build or laun
 
 ## Workspace Architecture
 
-```mermaid
----
-config:
-  flowchart:
-    htmlLabels: false
-    padding: 18
----
-flowchart TB
-    subgraph P1["1. ros2_vision_bridge (ROS 2)"]
-        CAM["/image_raw"] --> IMG["ImageConversionNode\nColor / Grayscale"]
-        SRV["SetBool Service"] --> IMG
-        IMG --> IMGOUT["/converted_image"]
-    end
-
-    subgraph P2["2. ros2_turtlebot_nav (ROS 2)"]
-        SCAN["/scan LiDAR"] --> OBS["ObstacleAvoidance"]
-        ODOM["/odom Pose"] --> GOAL["MoveToGoal"]
-        KEY["Teleop / ConstVel"] --> VEL["/cmd_vel Twist"]
-        OBS --> VEL
-        GOAL --> VEL
-    end
-
-    subgraph P3["3. bt_task_planner (C++17)"]
-        XML["tree.xml"] --> BT["BehaviorTree.CPP\nDoor -> Fridge -> Pick"]
-    end
-
-    subgraph P4["4. kinematics_core (Python)"]
-        ROT["RotationConverter\nEuler <-> Quat"]
-        FK["4-DOF Arm FK\nZ-X-Z-X Chain"]
-    end
-
-    P1 ~~~ P2
-    P2 ~~~ P3
-    P3 ~~~ P4
-```
+<p align="center">
+  <img src="docs/architecture.svg" alt="ROS 2 Robotics Toolkit Architecture" width="100%" />
+</p>
 
 ---
 

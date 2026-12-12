@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 560" width="920" height="560" role="img" aria-label="ROS 2 Robotics Toolkit Architecture">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748B"/>
+    </marker>
+    <style>
+      .title { font: 600 15px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #F0F6FC; }
+      .sub { font: 400 12.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #94A3B8; }
+      .grp { font: 600 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #38BDF8; letter-spacing: 0.4px; }
+      .edge { font: 500 11.5px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #CBD5E1; }
+      .hdr { font: 600 13px "SFMono-Regular", Consolas, Menlo, monospace; fill: #94A3B8; letter-spacing: 1px; }
+    </style>
+  </defs>
+  <rect width="920" height="560" rx="12" fill="#0D1117" stroke="#30363D" stroke-width="1.5"/>
+  <text x="460.0" y="34" text-anchor="middle" class="hdr">ROS 2 ROBOTICS TOOLKIT — 4 INDEPENDENTLY RUNNABLE PACKAGES</text>
+  <rect x="30.0" y="56.0" width="420.0" height="224.0" rx="10" fill="#161B22" stroke="#38BDF8" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <text x="46.0" y="80.0" class="grp">1. ros2_vision_bridge (ROS 2 Python)</text>
+  <rect x="50.0" y="96.0" width="180.0" height="52.0" rx="8" fill="#1C2333" stroke="#38BDF8" stroke-width="1.5"/>
+  <text x="140.0" y="116.0" text-anchor="middle" class="title">/image_raw</text>
+  <text x="140.0" y="136.0" text-anchor="middle" class="sub">usb_cam / Gazebo</text>
+  <rect x="255.0" y="96.0" width="170.0" height="52.0" rx="8" fill="#1C2333" stroke="#FBBF24" stroke-width="1.5"/>
+  <text x="340.0" y="116.0" text-anchor="middle" class="title">SetBool Service</text>
+  <text x="340.0" y="136.0" text-anchor="middle" class="sub">Toggle Color / Gray</text>
+  <line x1="140.0" y1="148.0" x2="210.0" y2="190.0" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="340.0" y1="148.0" x2="270.0" y2="190.0" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="60.0" y="198.0" width="360.0" height="56.0" rx="8" fill="#1C2333" stroke="#38BDF8" stroke-width="1.5"/>
+  <text x="240.0" y="220.0" text-anchor="middle" class="title">ImageConversionNode -&gt; /converted_image</text>
+  <text x="240.0" y="240.0" text-anchor="middle" class="sub">OpenCV cv_bridge BGR8 &lt;-&gt; MONO8 with header sync</text>
+  <rect x="470.0" y="56.0" width="420.0" height="224.0" rx="10" fill="#161B22" stroke="#34D399" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <text x="486.0" y="80.0" class="grp">2. ros2_turtlebot_nav (ROS 2 Python)</text>
+  <rect x="487.5" y="96.0" width="175.0" height="52.0" rx="8" fill="#1C2333" stroke="#34D399" stroke-width="1.5"/>
+  <text x="575.0" y="116.0" text-anchor="middle" class="title">/scan (LiDAR)</text>
+  <text x="575.0" y="136.0" text-anchor="middle" class="sub">ObstacleAvoidanceNode</text>
+  <rect x="687.5" y="96.0" width="185.0" height="52.0" rx="8" fill="#1C2333" stroke="#34D399" stroke-width="1.5"/>
+  <text x="780.0" y="116.0" text-anchor="middle" class="title">/odom &amp; Keyboard</text>
+  <text x="780.0" y="136.0" text-anchor="middle" class="sub">MoveToGoal / Teleop</text>
+  <line x1="575.0" y1="148.0" x2="650.0" y2="190.0" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <line x1="780.0" y1="148.0" x2="710.0" y2="190.0" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="500.0" y="198.0" width="360.0" height="56.0" rx="8" fill="#1C2333" stroke="#34D399" stroke-width="1.5"/>
+  <text x="680.0" y="220.0" text-anchor="middle" class="title">/cmd_vel (geometry_msgs/Twist)</text>
+  <text x="680.0" y="240.0" text-anchor="middle" class="sub">Differential-drive velocity commands (10 Hz)</text>
+  <rect x="30.0" y="304.0" width="420.0" height="224.0" rx="10" fill="#161B22" stroke="#818CF8" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <text x="46.0" y="328.0" class="grp">3. bt_task_planner (Standalone C++17)</text>
+  <rect x="70.0" y="347.0" width="340.0" height="54.0" rx="8" fill="#1C2333" stroke="#818CF8" stroke-width="1.5"/>
+  <text x="240.0" y="368.0" text-anchor="middle" class="title">tree.xml + robot_nodes.h</text>
+  <text x="240.0" y="388.0" text-anchor="middle" class="sub">Declarative BehaviorTree.CPP v4 topology</text>
+  <line x1="240.0" y1="401.0" x2="240.0" y2="436.0" stroke="#64748B" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <rect x="60.0" y="443.0" width="360.0" height="58.0" rx="8" fill="#1C2333" stroke="#818CF8" stroke-width="1.5"/>
+  <text x="240.0" y="466.0" text-anchor="middle" class="title">Reactive Mission Execution</text>
+  <text x="240.0" y="486.0" text-anchor="middle" class="sub">Room Door Fallback -&gt; Fridge Fallback -&gt; Pick Apple</text>
+  <rect x="470.0" y="304.0" width="420.0" height="224.0" rx="10" fill="#161B22" stroke="#FBBF24" stroke-width="1.2" stroke-dasharray="5,4"/>
+  <text x="486.0" y="328.0" class="grp">4. kinematics_core (Pure Python / NumPy)</text>
+  <rect x="500.0" y="347.0" width="360.0" height="54.0" rx="8" fill="#1C2333" stroke="#FBBF24" stroke-width="1.5"/>
+  <text x="680.0" y="368.0" text-anchor="middle" class="title">RotationConverter (euler_quat_utils.py)</text>
+  <text x="680.0" y="388.0" text-anchor="middle" class="sub">ZYX Euler &lt;-&gt; Unit Quat &lt;-&gt; SO(3) + Gimbal Lock</text>
+  <rect x="500.0" y="439.0" width="360.0" height="54.0" rx="8" fill="#1C2333" stroke="#FBBF24" stroke-width="1.5"/>
+  <text x="680.0" y="460.0" text-anchor="middle" class="title">4-DOF Arm Forward Kinematics</text>
+  <text x="680.0" y="480.0" text-anchor="middle" class="sub">Z-X-Z-X Homogeneous Transforms (T1 T2 T3 T4)</text>
+</svg>

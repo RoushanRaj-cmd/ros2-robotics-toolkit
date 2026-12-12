@@ -4,19 +4,9 @@ Collection of four modular ROS 2 Python motion-control nodes for differential-dr
 
 ## Control Nodes Overview
 
-```mermaid
----
-config:
-  flowchart:
-    htmlLabels: false
-    padding: 18
----
-flowchart TB
-    CV["constant_velocity\n0.2 m/s Timer"] --> CMD["/cmd_vel Twist"]
-    KB["keyboard_control\nWASD Teleop"] --> CMD
-    ODOM["/odom"] --> MTG["move_to_goal\nDistance Stop"] --> CMD
-    SCAN["/scan"] --> OBS["obstacle_avoidance\nRange Guard"] --> CMD
-```
+<p align="center">
+  <img src="docs/architecture.svg" alt="ros2_turtlebot_nav Architecture" width="100%" />
+</p>
 
 ## Process Behind Each Node
 
